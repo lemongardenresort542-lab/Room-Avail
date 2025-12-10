@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemon Rooms • Availability</title>
+<meta name="theme-color" content="#0ea5e9">
+<style>
+body{margin:0;font-family:sans-serif;background:#0b1220;color:#e2e8f0}
+.wrap{max-width:1100px;margin:auto;padding:16px}
+.nav{display:flex;justify-content:space-between;align-items:center;
+background:#111827;border:1px solid #1f2937;border-radius:12px;padding:12px 16px}
+.logo{background:#0ea5e9;padding:6px 10px;border-radius:6px;font-weight:bold;color:#000}
+.btn{padding:8px 14px;border-radius:8px;border:1px solid #1f2937;background:#0b1324;color:#fff;cursor:pointer}
+.btn.primary{background:#0ea5e9;color:#000;font-weight:600}
+.panel{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:16px;margin-top:16px}
+iframe{width:100%;height:78vh;border:0;border-radius:10px;background:#000}
+.loader{position:absolute;top:0;left:0;width:100%;height:100%;display:grid;place-items:center;
+background:rgba(0,0,0,.4);backdrop-filter:blur(4px)}
+.spinner{width:40px;height:40px;border-radius:50%;border:5px solid #555;border-top-color:#0ea5e9;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="nav">
+ <div><span class="logo">LR</span> Lemon Rooms</div>
+ <div>
+  <button class="btn" id="reloadBtn">Reload</button>
+  <a href="#" id="openNew" class="btn">Open</a>
+  <button class="btn primary" id="installBtn">Install</button>
+ </div>
+</div>
+
+<div class="panel">
+ <h2>Room Availability</h2>
+ <div style="position:relative" class="appWrap">
+  <iframe id="appFrame"></iframe>
+  <div class="loader" id="loader"><div class="spinner"></div></div>
+ </div>
+</div>
+
+</div>
+
+<script>
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzA55jo2uJGntAGt13sJSvtpYA7kE0t3lipgQQmO0HniNN7-BsXT9544CScWpGp9TiF_A/exec"; // <-- Replace this
+
+const frame = document.getElementById("appFrame");
+const loader = document.getElementById("loader");
+
+document.getElementById("openNew").href = APPS_SCRIPT_URL;
+
+frame.src = APPS_SCRIPT_URL;
+
+frame.onload = () => {
+ loader.style.display = "none";
+};
+
+document.getElementById("reloadBtn").onclick = () => {
+ loader.style.display = "grid";
+ frame.src = APPS_SCRIPT_URL + "?t=" + Date.now();
+};
+
+let p;
+window.addEventListener("beforeinstallprompt",e=>{
+ e.preventDefault();p=e;
+});
+document.getElementById("installBtn").onclick=()=>{
+ if(p){p.prompt();p=null;}
+};
+</script>
+
+</body>
+</html>
